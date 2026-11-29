@@ -3,8 +3,10 @@
 Exact, readable changes in prose and code: moved paragraphs, renamed identifiers, three-way merge, and restoring one change while keeping the rest. No dependencies. MIT.
 
 ```sh
-npm install rapier-diff
+npx rapier-diff add
 ```
+
+Installs into npm, plain HTML, React, Vue, Svelte, Astro or Next projects, or run `npm install rapier-diff`.
 
 Compare in [Rapier](https://rapier.website) runs on it. Serve the package folder and open `demo.html` to try it.
 
@@ -16,7 +18,7 @@ const {edits, changes} = diff('We will chek the email.', 'We will check the emai
 // changes: two concerns, a replaced word and an added word
 ```
 
-- `edits` are exact, ordered, disjoint UTF-16 ranges (`slice` offsets). Unchanged gaps plus either side's edits rebuild that string byte for byte, CRLF and surrogates included.
+- `edits` are exact, ordered, disjoint UTF-16 ranges (`slice` offsets). Unchanged gaps plus either side's edits rebuild that string exactly, CRLF and surrogates included.
 - `changes` group edits into concerns a person can read and undo: `{id, kind, unit, edits, move?, name?, context?, breaks?, affects?}`. `kind` is `insert`, `delete`, `replace`, `move`, `rename` or `format`.
 
 ## Options
@@ -26,7 +28,7 @@ const {edits, changes} = diff('We will chek the email.', 'We will check the emai
 | `as` | `'auto'` | `'prose'` (words and phrases) or `'code'` (lines, then changed words) |
 | `unit` | `'token'` | `'char'` marks characters inside a changed word |
 | `structure` | none | A parser adapter (below). If it throws or returns something unusable, the result says so in `fallback` and the text is compared plainly. |
-| `limit` | `1e7` | Work budget. A range it cannot finish becomes one exact `coarse` edit; raise it to refine. Not a time limit: use a worker for huge inputs. |
+| `limit` | `1e7` | Work budget. A range it cannot finish becomes one exact `coarse` edit. Raise it to refine. Not a time limit: use a worker for huge inputs. |
 | `from` | none | Recorded edits `[{pos, removed, inserted}]`, oldest first, so a repeated paragraph is attributed to the occurrence actually typed. Evidence that does not replay gives `fallback: {from: 'invalid'}`. |
 
 Size never makes it give up: unique lines and words anchor the search, then positional alignment and bounded edit scripts fill the rest.
@@ -52,7 +54,7 @@ const {text, conflicts} = merge(base, mine, theirs, {structure});
 // conflicts: [{at: [start, end], theirs: '…'}]
 ```
 
-Independent edits combine; overlapping ones become conflicts with `mine` in `text` and the alternative in `theirs`. With a parser, edits in different sections, cells or functions merge, and a renamed or reordered part carries the other side's edits with it. Anything ambiguous stays a complete choice.
+Independent edits combine. Overlapping ones become conflicts with `mine` in `text` and the alternative in `theirs`. With a parser, edits in different sections, cells or functions merge, and a renamed or reordered part carries the other side's edits with it. Anything ambiguous stays a complete choice.
 
 ## Structure
 
@@ -66,7 +68,7 @@ const structure = markdown(new MarkdownIt(), {code: js(acorn)});
 diff(before, after, {structure});
 ```
 
-You bring the parser. Markdown gives sections, lists, tasks, tables, cells, footnotes and links; JavaScript gives declarations, scopes, calls, imports and exports, so a renamed binding is one change. `format` is reported only when the parser proves both sides mean the same. A custom reader returns `{parts, links, meaning?}` in UTF-16 source coordinates.
+You bring the parser. Markdown gives sections, lists, tasks, tables, cells, footnotes and links. JavaScript gives declarations, scopes, calls, imports and exports, so a renamed binding is one change. `format` is reported only when the parser proves both sides mean the same. A custom reader returns `{parts, links, meaning?}` in UTF-16 source coordinates.
 
 ## Output
 
@@ -92,11 +94,11 @@ diffWords('let count = 1;', 'let amount = 1;');
 // [{value: 'let '}, {value: 'count', removed: true}, {value: 'amount', added: true}, {value: ' = 1;'}]
 ```
 
-The jsdiff-style parts, without concerns or merge, at about 2 KB gzip. Words never cross a line end; emoji, flags and numbers stay whole; Thai, Lao, Khmer, Myanmar, kana and Han are split with `Intl.Segmenter`.
+The jsdiff-style parts, without concerns or merge, at about 2 KB gzip. Words never cross a line end. Emoji, flags and numbers stay whole. Thai, Lao, Khmer, Myanmar, kana and Han are split with `Intl.Segmenter`.
 
 ## Size and speed
 
-Needs ES2022 and `Intl.Segmenter`; types ship as `.d.mts`. Bundles: esbuild, minified, gzip 9. Modules: Terser, gzip 9.
+Needs ES2022 and `Intl.Segmenter`. Types ship as `.d.mts`. Bundles: esbuild, minified, gzip 9. Modules: Terser, gzip 9.
 
 <!-- sizes:start -->
 | Bundled import | Minified bytes | Gzip bytes |

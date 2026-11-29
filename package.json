@@ -1,6 +1,6 @@
 {
   "name": "rapier-diff",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Exact, readable changes in prose and code.",
   "type": "module",
   "license": "MIT",
@@ -48,9 +48,14 @@
       "default": "./merge.mjs"
     }
   },
+  "bin": {
+    "rapier-diff": "./bin/cli.mjs"
+  },
   "files": [
     "*.mjs",
     "*.d.mts",
+    "bin",
+    "skills",
     "README.md",
     "LICENSE",
     "demo.html"
