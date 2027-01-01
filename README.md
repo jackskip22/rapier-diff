@@ -114,7 +114,7 @@ Needs ES2022 and `Intl.Segmenter`. Types ship as `.d.mts`. Bundles: esbuild, min
 | --- | ---: | ---: | ---: |
 | `concerns.mjs` | 9,235 | 5,582 | 2,491 |
 | `diff.mjs` | 3,757 | 2,359 | 1,225 |
-| `html.mjs` | 6,268 | 4,366 | 1,895 |
+| `html.mjs` | 6,214 | 4,366 | 1,895 |
 | `index.mjs` | 122 | 99 | 84 |
 | `js.mjs` | 20,517 | 11,572 | 4,246 |
 | `lines.mjs` | 2,124 | 1,194 | 726 |

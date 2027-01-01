@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 export type Range = [start: number, end: number];
-export interface Edit { before: Range; after: Range; coarse?: true; }
+export interface Edit { before: Range; after: Range;   coarse?: true; }
 export type ChangeKind = 'insert' | 'delete' | 'replace' | 'move' | 'rename' | 'format';
 export interface Change {
   id: number;
